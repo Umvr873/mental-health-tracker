@@ -1,0 +1,51 @@
+{% extends "tracker/base.html" %}
+{% block title %}Create Account — Mindful{% endblock %}
+{% block content %}
+
+<div style="display:flex;justify-content:center;padding:2rem 0;">
+  <div style="width:100%;max-width:520px;">
+
+    <div style="text-align:center;margin-bottom:2rem;" class="fade-up">
+      <div style="width:64px;height:64px;border-radius:18px;background:linear-gradient(135deg,var(--sage),var(--sage-light));display:flex;align-items:center;justify-content:center;font-size:28px;margin:0 auto 1rem;box-shadow:0 4px 20px rgba(78,112,96,0.3);">🌱</div>
+      <h1 style="font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:600;margin:0 0 6px;">Start your journey</h1>
+      <p class="text-muted" style="font-size:.93rem;margin:0;">Track your wellbeing, one day at a time</p>
+    </div>
+
+    <div class="card fade-up fade-up-1">
+      <div class="card-body" style="padding:2rem;">
+        <form method="post">
+          {% csrf_token %}
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">Username</label>
+              {{ form.username }}
+              {% if form.username.errors %}<div class="text-danger">{{ form.username.errors }}</div>{% endif %}
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Email <span style="font-size:.75rem;color:var(--warm-gray);text-transform:none;letter-spacing:0;">(optional)</span></label>
+              {{ form.email }}
+              {% if form.email.errors %}<div class="text-danger">{{ form.email.errors }}</div>{% endif %}
+            </div>
+            <div class="col-12">
+              <label class="form-label">Password</label>
+              {{ form.password1 }}
+              {% if form.password1.errors %}<div class="text-danger">{{ form.password1.errors }}</div>{% endif %}
+            </div>
+            <div class="col-12">
+              <label class="form-label">Confirm Password</label>
+              {{ form.password2 }}
+              {% if form.password2.errors %}<div class="text-danger">{{ form.password2.errors }}</div>{% endif %}
+            </div>
+          </div>
+          <button type="submit" class="btn btn-sage w-100 btn-lg mt-4">Create account →</button>
+        </form>
+      </div>
+    </div>
+
+    <p style="text-align:center;margin-top:1.25rem;font-size:.88rem;color:var(--warm-gray);" class="fade-up fade-up-2">
+      Already have an account? <a href="{% url 'login' %}" style="color:var(--sage-dark);font-weight:500;text-decoration:none;">Sign in</a>
+    </p>
+
+  </div>
+</div>
+{% endblock %}
