@@ -56,4 +56,4 @@ mental-health-tracker/
 
 ---
 
-**Author:** Umar Sani Mohammed · [LinkedIn](https://www.linkedin.com/in/umar-mohammed-sani-032497311) · [GitHub](https://github.com/Umvr873)
+**Author:** Umar Sani Mohammed · [LinkedIn](www.linkedin.com/in/umar-sani-mohammed) · [GitHub](https://github.com/Umvr873)
